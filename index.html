@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Blocos 9×9</title>
 <style>
-:root{--ink:#4a5068;--line:#d3d9e8;--shade:#e4e8f1;--block:#3f63c8;--edge:#2a4aa3;--ghost:rgba(63,99,200,.35);--hint:#7d98e4;--muted:#7a8094;--accent:#3f6fe0}
+:root{--heart:#e5484d;--ink:#4a5068;--line:#d3d9e8;--shade:#e4e8f1;--block:#3f63c8;--edge:#2a4aa3;--ghost:rgba(63,99,200,.35);--hint:#7d98e4;--muted:#7a8094;--accent:#3f6fe0}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#eef1f7;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#1d2133;overscroll-behavior:none}
 body{display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -75,19 +75,19 @@ body{display:flex;justify-content:center;touch-action:none;user-select:none;-web
 .slot.hinted .piece i{background:#f2b640;box-shadow:inset 0 0 0 1px #d0931a}
 @keyframes bob{to{transform:translateY(-6px)}}
 .ctrls{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:10px;background:#f3f5fa;border:1.5px solid #dfe5f1;border-radius:18px;padding:5px}
-.wallet{display:flex;align-items:center;gap:4px;color:var(--accent);padding:0 10px 0 8px;border-right:1.5px solid #dfe5f1;margin-right:2px;line-height:1}
+.wallet{display:flex;align-items:center;gap:4px;color:var(--heart);padding:0 10px 0 8px;border-right:1.5px solid #dfe5f1;margin-right:2px;line-height:1}
 .wallet b{font-size:20px;font-weight:800}.wallet span{font-size:12px;font-weight:600;color:var(--muted)}
 .wallet.pulse{animation:wp .5s}
 @keyframes wp{40%{transform:scale(1.18)}}
-.wallet.empty{color:#c0453a}
-.next svg{vertical-align:-1px;color:var(--accent)}
+.wallet.empty{color:#9aa0b0}
+.next svg{vertical-align:-1px;color:var(--heart)}
 .ctrls{max-width:100%}
 @media (max-width:420px){.wallet span{display:none}.wallet{padding:0 8px 0 6px}.cbtn{font-size:14px;gap:5px;padding:8px 10px}}
 .cbtn{display:flex;align-items:center;gap:6px;border:0;background:#fff;box-shadow:0 1px 2px rgba(30,40,80,.08);color:#1d2133;font-weight:600;font-size:15px;padding:8px 11px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .cbtn svg{color:var(--accent);flex-shrink:0}
 .cbtn:disabled{opacity:.4;cursor:default}
-.cost{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--accent);background:#e8eefc;border-radius:999px;padding:2px 6px;margin-left:2px}
-.cost svg{color:var(--accent)!important}
+.cost{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:#c9353b;background:#fde8e8;border-radius:999px;padding:2px 6px;margin-left:2px}
+.cost svg{color:var(--heart)!important}
 .btn:disabled{opacity:.45}
 .toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(29,33,51,.88);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;pointer-events:none;animation:fade 1.6s forwards}
 @keyframes fade{0%,80%{opacity:1}100%{opacity:0}}
@@ -113,20 +113,20 @@ body{display:flex;justify-content:center;touch-action:none;user-select:none;-web
 <div class="app" id="app">
 <div class="side">
   <div class="top">
-    <button class="iconbtn" id="restartBtn" aria-label="Reiniciar">
+    <button class="iconbtn" id="restartBtn" aria-label="Reiniciar" data-ta="restart">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
     </button>
-    <button class="iconbtn" id="helpBtn" aria-label="Como jogar">
+    <button class="iconbtn" id="helpBtn" aria-label="Como jogar" data-ta="howto">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><circle cx="12" cy="17.8" r=".6" fill="currentColor"/></svg>
     </button>
   </div>
   <div class="hud">
-    <div class="s">Recorde
+    <div class="s"><span data-t="best">Recorde</span>
       <div class="val"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15v3h3v3H8v-3h3v-3a5 5 0 0 1-3.7-3H7a4 4 0 0 1-4-4V5h3V3zm0 4H5v1a2 2 0 0 0 1 1.7V7zm12 0v2.7A2 2 0 0 0 19 8V7h-1z"/></svg><span id="best">0</span></div>
     </div>
     <div class="mid">
       <div id="score">0</div>
-      <div class="next"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="7" cy="16" r="4"/><path d="M10 13l9-9M16 7l2 2M19 4l1.5 1.5"/></svg> +1 chave em <b id="nextKey">100</b></div>
+      <div class="next"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="hrt"><path d="M12 21.2s-7.6-4.6-9.6-9.3C1 8.5 3.2 4.8 6.9 4.8c2.1 0 3.7 1.1 5.1 2.9 1.4-1.8 3-2.9 5.1-2.9 3.7 0 5.9 3.7 4.5 7.1-2 4.7-9.6 9.3-9.6 9.3z"/></svg> <span data-t="next">próximo em</span> <b id="nextKey">100</b></div>
       <div class="bar"><i id="bar"></i></div>
     </div>
     <div class="s"></div>
@@ -134,39 +134,62 @@ body{display:flex;justify-content:center;touch-action:none;user-select:none;-web
 </div>
   <div class="wrap"><div id="board"></div><div id="lines"></div></div>
   <div class="ctrls">
-    <div class="wallet" id="wallet" title="Chaves: gaste em Desfazer ou Dica"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="7" cy="16" r="4"/><path d="M10 13l9-9M16 7l2 2M19 4l1.5 1.5"/></svg><b id="keys">0</b><span>chaves</span></div>
-    <button class="cbtn" id="undoBtn" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer<span class="cost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="7" cy="16" r="4"/><path d="M10 13l9-9M16 7l2 2"/></svg>−1</span></button>
-    <button class="cbtn" id="hintBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Dica<span class="cost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="7" cy="16" r="4"/><path d="M10 13l9-9M16 7l2 2"/></svg>−1</span></button>
+    <div class="wallet" id="wallet" ><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hrt"><path d="M12 21.2s-7.6-4.6-9.6-9.3C1 8.5 3.2 4.8 6.9 4.8c2.1 0 3.7 1.1 5.1 2.9 1.4-1.8 3-2.9 5.1-2.9 3.7 0 5.9 3.7 4.5 7.1-2 4.7-9.6 9.3-9.6 9.3z"/></svg><b id="keys">0</b><span data-t="hearts">corações</span></div>
+    <button class="cbtn" id="undoBtn" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-t="undo">Desfazer</span><span class="cost"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="hrt"><path d="M12 21.2s-7.6-4.6-9.6-9.3C1 8.5 3.2 4.8 6.9 4.8c2.1 0 3.7 1.1 5.1 2.9 1.4-1.8 3-2.9 5.1-2.9 3.7 0 5.9 3.7 4.5 7.1-2 4.7-9.6 9.3-9.6 9.3z"/></svg>−1</span></button>
+    <button class="cbtn" id="hintBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span data-t="hint">Dica</span><span class="cost"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="hrt"><path d="M12 21.2s-7.6-4.6-9.6-9.3C1 8.5 3.2 4.8 6.9 4.8c2.1 0 3.7 1.1 5.1 2.9 1.4-1.8 3-2.9 5.1-2.9 3.7 0 5.9 3.7 4.5 7.1-2 4.7-9.6 9.3-9.6 9.3z"/></svg>−1</span></button>
   </div>
   <div class="tray" id="tray">
     <div class="slot" data-i="0"></div><div class="slot" data-i="1"></div><div class="slot" data-i="2"></div>
   </div>
 
   <div class="overlay" id="overOv"><div class="card">
-    <h2>Fim de jogo</h2><div class="sub" style="color:var(--muted)">Nenhuma peça cabe no tabuleiro</div>
+    <h2 data-t="overT">Fim de jogo</h2><div class="sub" style="color:var(--muted)" data-t="overS">Nenhuma peça cabe no tabuleiro</div>
     <div class="big" id="finalScore">0</div><div class="sub" style="color:var(--muted)" id="finalBest"></div>
-    <button class="btn" id="againBtn">Jogar de novo</button>
-    <button class="btn ghost" id="overUndo">Desfazer jogada (1 chave)</button>
+    <button class="btn" id="againBtn" data-t="again">Jogar de novo</button>
+    <button class="btn ghost" id="overUndo" data-t="overUndo">Desfazer jogada</button>
   </div></div>
   <div class="overlay" id="confirmOv"><div class="card">
-    <h2>Reiniciar?</h2><div class="sub" style="color:var(--muted)">A partida atual será perdida.</div>
-    <button class="btn" id="yesRestart">Reiniciar</button>
-    <button class="btn ghost" id="noRestart">Cancelar</button>
+    <h2 data-t="rT">Reiniciar?</h2><div class="sub" style="color:var(--muted)" data-t="rS">A partida atual será perdida.</div>
+    <button class="btn" id="yesRestart" data-t="restart">Reiniciar</button>
+    <button class="btn ghost" id="noRestart" data-t="cancel">Cancelar</button>
   </div></div>
   <div class="overlay" id="helpOv"><div class="card">
-    <h2>Como jogar</h2>
-    <p>Arraste as peças para o tabuleiro 9×9.</p>
-    <p>Complete uma <b>linha</b>, uma <b>coluna</b> ou um <b>quadrado 3×3</b> para limpar.</p>
-    <p>Limpar várias áreas de uma vez dá combo; limpar em jogadas seguidas dá sequência (multiplicador).</p>
-    <p>A primeira chave sai com 100 pontos, e cada nova chave pede 50 pontos a mais que a anterior (100, 250, 450, 700…). Cada <b>Desfazer</b> ou <b>Dica</b> gasta 1 chave. Dá para desfazer várias jogadas seguidas, enquanto houver chaves.</p>
-    <p>O jogo acaba quando nenhuma peça cabe.</p>
-    <button class="btn" id="closeHelp">Entendi</button>
+    <h2 data-t="howto">Como jogar</h2>
+    <div data-th="help"></div>
+    <button class="btn" id="closeHelp" data-t="ok">Entendi</button>
   </div></div>
 </div>
 <div id="drag"></div>
 
 <script>
 (function(){
+const I18N={
+pt:{restart:"Reiniciar",howto:"Como jogar",best:"Recorde",next:"próximo em",hearts:"corações",undo:"Desfazer",hint:"Dica",overT:"Fim de jogo",overS:"Nenhuma peça cabe no tabuleiro",again:"Jogar de novo",overUndo:"Desfazer jogada",rT:"Reiniciar?",rS:"A partida atual será perdida.",cancel:"Cancelar",ok:"Entendi",combo:"Combo",streak:"Sequência",great:"Ótimo!",noHearts:"Sem corações",noFit:"Nenhuma peça cabe",
+help:["Arraste as peças para o tabuleiro 9×9.","Complete uma <b>linha</b>, uma <b>coluna</b> ou um <b>quadrado 3×3</b> para limpar.","Limpar várias áreas de uma vez dá combo; limpar em jogadas seguidas dá sequência (multiplicador).","O primeiro coração sai com 100 pontos, e cada novo pede 50 pontos a mais (100, 250, 450, 700…). Cada <b>Desfazer</b> ou <b>Dica</b> gasta 1 coração.","O jogo acaba quando nenhuma peça cabe."]},
+en:{restart:"Restart",howto:"How to play",best:"Best",next:"next at",hearts:"hearts",undo:"Undo",hint:"Hint",overT:"Game over",overS:"No piece fits on the board",again:"Play again",overUndo:"Undo move",rT:"Restart?",rS:"Your current game will be lost.",cancel:"Cancel",ok:"Got it",combo:"Combo",streak:"Streak",great:"Great!",noHearts:"No hearts left",noFit:"No piece fits",
+help:["Drag pieces onto the 9×9 board.","Fill a <b>row</b>, a <b>column</b> or a <b>3×3 square</b> to clear it.","Clearing several areas at once gives a combo; clearing on consecutive moves builds a streak (multiplier).","Your first heart comes at 100 points, and each new one needs 50 more points (100, 250, 450, 700…). Each <b>Undo</b> or <b>Hint</b> costs 1 heart.","The game ends when no piece fits."]},
+es:{restart:"Reiniciar",howto:"Cómo jugar",best:"Récord",next:"siguiente en",hearts:"corazones",undo:"Deshacer",hint:"Pista",overT:"Fin del juego",overS:"Ninguna pieza cabe en el tablero",again:"Jugar de nuevo",overUndo:"Deshacer jugada",rT:"¿Reiniciar?",rS:"Se perderá la partida actual.",cancel:"Cancelar",ok:"Entendido",combo:"Combo",streak:"Racha",great:"¡Genial!",noHearts:"Sin corazones",noFit:"Ninguna pieza cabe",
+help:["Arrastra las piezas al tablero de 9×9.","Completa una <b>fila</b>, una <b>columna</b> o un <b>cuadrado 3×3</b> para limpiarlo.","Limpiar varias áreas a la vez da combo; limpiar en jugadas seguidas da racha (multiplicador).","El primer corazón llega con 100 puntos, y cada nuevo pide 50 puntos más (100, 250, 450, 700…). Cada <b>Deshacer</b> o <b>Pista</b> cuesta 1 corazón.","El juego termina cuando ninguna pieza cabe."]},
+fr:{restart:"Recommencer",howto:"Comment jouer",best:"Record",next:"prochain à",hearts:"cœurs",undo:"Annuler",hint:"Indice",overT:"Partie terminée",overS:"Aucune pièce ne rentre",again:"Rejouer",overUndo:"Annuler le coup",rT:"Recommencer ?",rS:"La partie en cours sera perdue.",cancel:"Annuler",ok:"Compris",combo:"Combo",streak:"Série",great:"Super !",noHearts:"Plus de cœurs",noFit:"Aucune pièce ne rentre",
+help:["Faites glisser les pièces sur la grille 9×9.","Remplissez une <b>ligne</b>, une <b>colonne</b> ou un <b>carré 3×3</b> pour l’effacer.","Effacer plusieurs zones à la fois donne un combo ; effacer à des coups consécutifs crée une série (multiplicateur).","Le premier cœur arrive à 100 points, et chaque nouveau demande 50 points de plus (100, 250, 450, 700…). Chaque <b>Annuler</b> ou <b>Indice</b> coûte 1 cœur.","La partie se termine quand aucune pièce ne rentre."]},
+de:{restart:"Neustart",howto:"Spielanleitung",best:"Rekord",next:"nächstes bei",hearts:"Herzen",undo:"Rückgängig",hint:"Tipp",overT:"Spiel vorbei",overS:"Kein Teil passt mehr aufs Brett",again:"Nochmal spielen",overUndo:"Zug rückgängig",rT:"Neu starten?",rS:"Das aktuelle Spiel geht verloren.",cancel:"Abbrechen",ok:"Verstanden",combo:"Kombo",streak:"Serie",great:"Super!",noHearts:"Keine Herzen",noFit:"Kein Teil passt",
+help:["Ziehe die Teile auf das 9×9-Brett.","Fülle eine <b>Reihe</b>, eine <b>Spalte</b> oder ein <b>3×3-Quadrat</b>, um es zu leeren.","Mehrere Bereiche auf einmal geben eine Kombo; Leeren in Folgezügen baut eine Serie auf (Multiplikator).","Das erste Herz gibt es bei 100 Punkten, jedes weitere braucht 50 Punkte mehr (100, 250, 450, 700…). Jedes <b>Rückgängig</b> oder jeder <b>Tipp</b> kostet 1 Herz.","Das Spiel endet, wenn kein Teil mehr passt."]},
+it:{restart:"Ricomincia",howto:"Come si gioca",best:"Record",next:"prossimo a",hearts:"cuori",undo:"Annulla",hint:"Aiuto",overT:"Partita finita",overS:"Nessun pezzo entra nella griglia",again:"Gioca ancora",overUndo:"Annulla mossa",rT:"Ricominciare?",rS:"La partita in corso andrà persa.",cancel:"Annulla",ok:"Capito",combo:"Combo",streak:"Serie",great:"Ottimo!",noHearts:"Niente cuori",noFit:"Nessun pezzo entra",
+help:["Trascina i pezzi sulla griglia 9×9.","Completa una <b>riga</b>, una <b>colonna</b> o un <b>quadrato 3×3</b> per liberarlo.","Liberare più aree insieme dà una combo; liberare in mosse consecutive crea una serie (moltiplicatore).","Il primo cuore arriva a 100 punti, e ogni nuovo ne richiede 50 in più (100, 250, 450, 700…). Ogni <b>Annulla</b> o <b>Aiuto</b> costa 1 cuore.","La partita finisce quando nessun pezzo entra."]},
+ja:{restart:"リスタート",howto:"遊び方",best:"ベスト",next:"次は",hearts:"ハート",undo:"元に戻す",hint:"ヒント",overT:"ゲームオーバー",overS:"置けるピースがありません",again:"もう一度",overUndo:"1手戻す",rT:"リスタートしますか？",rS:"現在のゲームは失われます。",cancel:"キャンセル",ok:"OK",combo:"コンボ",streak:"連続",great:"すごい！",noHearts:"ハートがありません",noFit:"置けるピースがありません",
+help:["ピースを9×9の盤面にドラッグします。","<b>横一列</b>、<b>縦一列</b>、または<b>3×3のマス</b>を埋めると消えます。","一度に複数消すとコンボ、連続して消すと連続ボーナス（倍率）になります。","最初のハートは100点で、その後は毎回50点ずつ多く必要です（100、250、450、700…）。<b>元に戻す</b>と<b>ヒント</b>はハートを1つ使います。","置けるピースがなくなるとゲーム終了です。"]},
+ko:{restart:"다시 시작",howto:"게임 방법",best:"최고 기록",next:"다음:",hearts:"하트",undo:"되돌리기",hint:"힌트",overT:"게임 종료",overS:"놓을 수 있는 블록이 없습니다",again:"다시 하기",overUndo:"한 수 되돌리기",rT:"다시 시작할까요?",rS:"현재 게임이 사라집니다.",cancel:"취소",ok:"확인",combo:"콤보",streak:"연속",great:"좋아요!",noHearts:"하트가 없습니다",noFit:"놓을 수 있는 블록이 없습니다",
+help:["블록을 9×9 보드로 끌어다 놓으세요.","<b>가로줄</b>, <b>세로줄</b> 또는 <b>3×3 칸</b>을 채우면 지워집니다.","한 번에 여러 곳을 지우면 콤보, 연속으로 지우면 연속 보너스(배수)가 됩니다.","첫 하트는 100점에 얻고, 이후 하트마다 50점씩 더 필요합니다(100, 250, 450, 700…). <b>되돌리기</b>나 <b>힌트</b>는 하트 1개를 씁니다.","놓을 수 있는 블록이 없으면 게임이 끝납니다."]},
+zh:{restart:"重新开始",howto:"玩法",best:"最高分",next:"下一个：",hearts:"爱心",undo:"撤销",hint:"提示",overT:"游戏结束",overS:"没有方块能放下了",again:"再玩一次",overUndo:"撤销一步",rT:"重新开始？",rS:"当前对局将会丢失。",cancel:"取消",ok:"知道了",combo:"连消",streak:"连击",great:"太棒了！",noHearts:"没有爱心了",noFit:"没有方块能放下",
+help:["把方块拖到 9×9 棋盘上。","填满一<b>行</b>、一<b>列</b>或一个<b>3×3 宫格</b>即可消除。","一次消除多个区域获得连消；连续几步都消除获得连击（倍数）。","100 分获得第一颗爱心，之后每颗多需要 50 分（100、250、450、700…）。每次<b>撤销</b>或<b>提示</b>消耗 1 颗爱心。","没有方块能放下时游戏结束。"]}
+};
+const LANG=(()=>{const ls=(navigator.languages||[navigator.language||'en']);for(const l of ls){const k=(l||'').slice(0,2).toLowerCase();if(I18N[k])return k;}return 'en';})();
+const t=k=>(I18N[LANG][k]??I18N.en[k]??k);
+function applyI18n(){document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th).map(x=>'<p>'+x+'</p>').join(''));}
+
 const N=9,START_KEYS=0;
 const keyAt=n=>100*n+25*n*(n-1);
 const earned=sc=>{let n=0;while(keyAt(n+1)<=sc)n++;return n;};
@@ -238,15 +261,15 @@ function place(i,r,c){
   let gain=p.length,label='';
   if(n){streak++;let bonus=18*n+(n>1?10*n*(n-1):0);bonus*=streak;gain+=bonus;
     cells.forEach(k=>board[Math.floor(k/N)][k%N]=0);
-    if(n>1)label='Combo ×'+n;else if(streak>1)label='Sequência ×'+streak;else label='Ótimo!';
-    if(n>1&&streak>1)label+=' · Seq ×'+streak;}
+    if(n>1)label=t('combo')+' ×'+n;else if(streak>1)label=t('streak')+' ×'+streak;else label=t('great');
+    if(n>1&&streak>1)label+=' · '+t('streak')+' ×'+streak;}
   else streak=0;
   const prevK=earned(score);score+=gain;const gotK=earned(score)-prevK;keys+=gotK;snap.gained=gotK;
   if(score>best)best=score;
   if(pieces.every(x=>!x))refill();
   renderAll();
   cells.forEach(k=>{const el=cellEls[k];el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),360);});
-  const d=dims(p);floatText(r+d.h/2,c+d.w/2,'+'+gain,label+(gotK?(label?' · ':'')+'+'+gotK+' chave':''));
+  const d=dims(p);floatText(r+d.h/2,c+d.w/2,'+'+gain,label+(gotK?(label?' · ':'')+'+'+gotK+' ♥':''));
   const s=$('score');s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),150);
   if(!pieces.some(x=>x&&fitsAnywhere(x))){over=true;setTimeout(showOver,700);}
   save();
@@ -283,7 +306,7 @@ let lastKeys=null;function renderHud(){$('score').textContent=score;$('keys').te
 function renderAll(){renderBoard();renderTray();renderHud();$('undoBtn').disabled=!hist.length||keys<1;$('hintBtn').disabled=keys<1||over;$('overUndo').disabled=!hist.length||keys<1;}
 
 // ---------- undo ----------
-function undo(){if(!hist.length)return;if(keys<1){toast('Sem chaves');return;}clearHint();
+function undo(){if(!hist.length)return;if(keys<1){toast(t('noHearts'));return;}clearHint();
   const h=hist.pop();keys=Math.max(0,keys-1-(h.gained||0));score=h.score;streak=h.streak;board=h.board;pieces=h.pieces;over=false;
   tog('overOv',false);renderAll();save();}
 
@@ -303,11 +326,11 @@ function evalMove(p,r,c,others){
   return n*120+contact*3-holes*20-stuck*400;
 }
 function clearHint(){clearTimeout(hintTimer);cellEls.forEach(el=>el.classList.remove('hint'));slots.forEach(s=>s.classList.remove('hinted'));}
-function showHint(){if(over)return;if(keys<1){toast('Sem chaves');return;}clearHint();let bestM=null;
+function showHint(){if(over)return;if(keys<1){toast(t('noHearts'));return;}clearHint();let bestM=null;
   pieces.forEach((p,i)=>{if(!p)return;const others=pieces.filter((o,j)=>o&&j!==i);
     for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(canPlace(p,r,c)){const v=evalMove(p,r,c,others);
       if(!bestM||v>bestM.v)bestM={v,i,r,c};}});
-  if(!bestM){toast('Nenhuma peça cabe');return;}
+  if(!bestM){toast(t('noFit'));return;}
   const p=pieces[bestM.i];p.forEach(([dr,dc])=>cellEls[(bestM.r+dr)*N+bestM.c+dc].classList.add('hint'));
   keys--;renderHud();save();$('hintBtn').disabled=keys<1;$('undoBtn').disabled=!hist.length||keys<1;
   slots[bestM.i].classList.add('hinted');hintTimer=setTimeout(clearHint,3500);}
@@ -362,7 +385,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',layout);
 window.addEventListener('orientationchange',()=>setTimeout(layout,250));
 
 // ---------- overlays ----------
-function showOver(){$('finalScore').textContent=score;$('finalBest').textContent='Recorde: '+best;$('overOv').classList.add('on');}
+function showOver(){$('finalScore').textContent=score;$('finalBest').textContent=t('best')+': '+best;$('overOv').classList.add('on');}
 const tog=(id,on)=>$(id).classList.toggle('on',on);
 $('againBtn').onclick=()=>{tog('overOv',false);newGame();};
 $('restartBtn').onclick=()=>tog('confirmOv',true);
@@ -373,6 +396,7 @@ $('closeHelp').onclick=()=>tog('helpOv',false);
 $('undoBtn').onclick=undo;$('overUndo').onclick=undo;$('hintBtn').onclick=showHint;
 
 // ---------- boot ----------
+applyI18n();
 best=store.get('blocos_best')||0;
 const st=store.get('blocos_state');
 if(st&&st.board&&(!st.over||(st.hist&&st.hist.length))){({board,pieces,score,keys,streak}=st);hist=st.hist||[];over=false;renderAll();
