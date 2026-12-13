@@ -6,11 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Blocos">
+<meta name="apple-mobile-web-app-title" content="Blok9">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Blocos 9×9</title>
+<title>Blok9</title>
 <style>
 :root{--heart:#e5484d;--ink:#4a5068;--line:#d3d9e8;--shade:#e4e8f1;--block:#3f63c8;--edge:#2a4aa3;--ghost:rgba(63,99,200,.35);--hint:#7d98e4;--muted:#7a8094;--accent:#3f6fe0}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -119,6 +119,7 @@ body{display:flex;justify-content:center;touch-action:none;user-select:none;-web
     <button class="iconbtn" id="helpBtn" aria-label="Como jogar" data-ta="howto">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><circle cx="12" cy="17.8" r=".6" fill="currentColor"/></svg>
     </button>
+    <button class="iconbtn" id="rankBtn" aria-label="Ranking" data-ta="rank" style="display:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="9" y="8" width="6" height="13" rx="1"/><rect x="3" y="13" width="6" height="8" rx="1"/><rect x="15" y="11" width="6" height="10" rx="1"/><path d="M12 3l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2L9.1 5.1l2-.3z" fill="currentColor" stroke-width="1"/></svg></button>
   </div>
   <div class="hud">
     <div class="s"><span data-t="best">Recorde</span>
@@ -164,23 +165,23 @@ body{display:flex;justify-content:center;touch-action:none;user-select:none;-web
 <script>
 (function(){
 const I18N={
-pt:{restart:"Reiniciar",howto:"Como jogar",best:"Recorde",next:"próximo em",hearts:"corações",undo:"Desfazer",hint:"Dica",overT:"Fim de jogo",overS:"Nenhuma peça cabe no tabuleiro",again:"Jogar de novo",overUndo:"Desfazer jogada",rT:"Reiniciar?",rS:"A partida atual será perdida.",cancel:"Cancelar",ok:"Entendi",combo:"Combo",streak:"Sequência",great:"Ótimo!",noHearts:"Sem corações",noFit:"Nenhuma peça cabe",
+pt:{rank:"Ranking",restart:"Reiniciar",howto:"Como jogar",best:"Recorde",next:"próximo em",hearts:"corações",undo:"Desfazer",hint:"Dica",overT:"Fim de jogo",overS:"Nenhuma peça cabe no tabuleiro",again:"Jogar de novo",overUndo:"Desfazer jogada",rT:"Reiniciar?",rS:"A partida atual será perdida.",cancel:"Cancelar",ok:"Entendi",combo:"Combo",streak:"Sequência",great:"Ótimo!",noHearts:"Sem corações",noFit:"Nenhuma peça cabe",
 help:["Arraste as peças para o tabuleiro 9×9.","Complete uma <b>linha</b>, uma <b>coluna</b> ou um <b>quadrado 3×3</b> para limpar.","Limpar várias áreas de uma vez dá combo; limpar em jogadas seguidas dá sequência (multiplicador).","O primeiro coração sai com 100 pontos, e cada novo pede 50 pontos a mais (100, 250, 450, 700…). Cada <b>Desfazer</b> ou <b>Dica</b> gasta 1 coração.","O jogo acaba quando nenhuma peça cabe."]},
-en:{restart:"Restart",howto:"How to play",best:"Best",next:"next at",hearts:"hearts",undo:"Undo",hint:"Hint",overT:"Game over",overS:"No piece fits on the board",again:"Play again",overUndo:"Undo move",rT:"Restart?",rS:"Your current game will be lost.",cancel:"Cancel",ok:"Got it",combo:"Combo",streak:"Streak",great:"Great!",noHearts:"No hearts left",noFit:"No piece fits",
+en:{rank:"Leaderboard",restart:"Restart",howto:"How to play",best:"Best",next:"next at",hearts:"hearts",undo:"Undo",hint:"Hint",overT:"Game over",overS:"No piece fits on the board",again:"Play again",overUndo:"Undo move",rT:"Restart?",rS:"Your current game will be lost.",cancel:"Cancel",ok:"Got it",combo:"Combo",streak:"Streak",great:"Great!",noHearts:"No hearts left",noFit:"No piece fits",
 help:["Drag pieces onto the 9×9 board.","Fill a <b>row</b>, a <b>column</b> or a <b>3×3 square</b> to clear it.","Clearing several areas at once gives a combo; clearing on consecutive moves builds a streak (multiplier).","Your first heart comes at 100 points, and each new one needs 50 more points (100, 250, 450, 700…). Each <b>Undo</b> or <b>Hint</b> costs 1 heart.","The game ends when no piece fits."]},
-es:{restart:"Reiniciar",howto:"Cómo jugar",best:"Récord",next:"siguiente en",hearts:"corazones",undo:"Deshacer",hint:"Pista",overT:"Fin del juego",overS:"Ninguna pieza cabe en el tablero",again:"Jugar de nuevo",overUndo:"Deshacer jugada",rT:"¿Reiniciar?",rS:"Se perderá la partida actual.",cancel:"Cancelar",ok:"Entendido",combo:"Combo",streak:"Racha",great:"¡Genial!",noHearts:"Sin corazones",noFit:"Ninguna pieza cabe",
+es:{rank:"Clasificación",restart:"Reiniciar",howto:"Cómo jugar",best:"Récord",next:"siguiente en",hearts:"corazones",undo:"Deshacer",hint:"Pista",overT:"Fin del juego",overS:"Ninguna pieza cabe en el tablero",again:"Jugar de nuevo",overUndo:"Deshacer jugada",rT:"¿Reiniciar?",rS:"Se perderá la partida actual.",cancel:"Cancelar",ok:"Entendido",combo:"Combo",streak:"Racha",great:"¡Genial!",noHearts:"Sin corazones",noFit:"Ninguna pieza cabe",
 help:["Arrastra las piezas al tablero de 9×9.","Completa una <b>fila</b>, una <b>columna</b> o un <b>cuadrado 3×3</b> para limpiarlo.","Limpiar varias áreas a la vez da combo; limpiar en jugadas seguidas da racha (multiplicador).","El primer corazón llega con 100 puntos, y cada nuevo pide 50 puntos más (100, 250, 450, 700…). Cada <b>Deshacer</b> o <b>Pista</b> cuesta 1 corazón.","El juego termina cuando ninguna pieza cabe."]},
-fr:{restart:"Recommencer",howto:"Comment jouer",best:"Record",next:"prochain à",hearts:"cœurs",undo:"Annuler",hint:"Indice",overT:"Partie terminée",overS:"Aucune pièce ne rentre",again:"Rejouer",overUndo:"Annuler le coup",rT:"Recommencer ?",rS:"La partie en cours sera perdue.",cancel:"Annuler",ok:"Compris",combo:"Combo",streak:"Série",great:"Super !",noHearts:"Plus de cœurs",noFit:"Aucune pièce ne rentre",
+fr:{rank:"Classement",restart:"Recommencer",howto:"Comment jouer",best:"Record",next:"prochain à",hearts:"cœurs",undo:"Annuler",hint:"Indice",overT:"Partie terminée",overS:"Aucune pièce ne rentre",again:"Rejouer",overUndo:"Annuler le coup",rT:"Recommencer ?",rS:"La partie en cours sera perdue.",cancel:"Annuler",ok:"Compris",combo:"Combo",streak:"Série",great:"Super !",noHearts:"Plus de cœurs",noFit:"Aucune pièce ne rentre",
 help:["Faites glisser les pièces sur la grille 9×9.","Remplissez une <b>ligne</b>, une <b>colonne</b> ou un <b>carré 3×3</b> pour l’effacer.","Effacer plusieurs zones à la fois donne un combo ; effacer à des coups consécutifs crée une série (multiplicateur).","Le premier cœur arrive à 100 points, et chaque nouveau demande 50 points de plus (100, 250, 450, 700…). Chaque <b>Annuler</b> ou <b>Indice</b> coûte 1 cœur.","La partie se termine quand aucune pièce ne rentre."]},
-de:{restart:"Neustart",howto:"Spielanleitung",best:"Rekord",next:"nächstes bei",hearts:"Herzen",undo:"Rückgängig",hint:"Tipp",overT:"Spiel vorbei",overS:"Kein Teil passt mehr aufs Brett",again:"Nochmal spielen",overUndo:"Zug rückgängig",rT:"Neu starten?",rS:"Das aktuelle Spiel geht verloren.",cancel:"Abbrechen",ok:"Verstanden",combo:"Kombo",streak:"Serie",great:"Super!",noHearts:"Keine Herzen",noFit:"Kein Teil passt",
+de:{rank:"Bestenliste",restart:"Neustart",howto:"Spielanleitung",best:"Rekord",next:"nächstes bei",hearts:"Herzen",undo:"Rückgängig",hint:"Tipp",overT:"Spiel vorbei",overS:"Kein Teil passt mehr aufs Brett",again:"Nochmal spielen",overUndo:"Zug rückgängig",rT:"Neu starten?",rS:"Das aktuelle Spiel geht verloren.",cancel:"Abbrechen",ok:"Verstanden",combo:"Kombo",streak:"Serie",great:"Super!",noHearts:"Keine Herzen",noFit:"Kein Teil passt",
 help:["Ziehe die Teile auf das 9×9-Brett.","Fülle eine <b>Reihe</b>, eine <b>Spalte</b> oder ein <b>3×3-Quadrat</b>, um es zu leeren.","Mehrere Bereiche auf einmal geben eine Kombo; Leeren in Folgezügen baut eine Serie auf (Multiplikator).","Das erste Herz gibt es bei 100 Punkten, jedes weitere braucht 50 Punkte mehr (100, 250, 450, 700…). Jedes <b>Rückgängig</b> oder jeder <b>Tipp</b> kostet 1 Herz.","Das Spiel endet, wenn kein Teil mehr passt."]},
-it:{restart:"Ricomincia",howto:"Come si gioca",best:"Record",next:"prossimo a",hearts:"cuori",undo:"Annulla",hint:"Aiuto",overT:"Partita finita",overS:"Nessun pezzo entra nella griglia",again:"Gioca ancora",overUndo:"Annulla mossa",rT:"Ricominciare?",rS:"La partita in corso andrà persa.",cancel:"Annulla",ok:"Capito",combo:"Combo",streak:"Serie",great:"Ottimo!",noHearts:"Niente cuori",noFit:"Nessun pezzo entra",
+it:{rank:"Classifica",restart:"Ricomincia",howto:"Come si gioca",best:"Record",next:"prossimo a",hearts:"cuori",undo:"Annulla",hint:"Aiuto",overT:"Partita finita",overS:"Nessun pezzo entra nella griglia",again:"Gioca ancora",overUndo:"Annulla mossa",rT:"Ricominciare?",rS:"La partita in corso andrà persa.",cancel:"Annulla",ok:"Capito",combo:"Combo",streak:"Serie",great:"Ottimo!",noHearts:"Niente cuori",noFit:"Nessun pezzo entra",
 help:["Trascina i pezzi sulla griglia 9×9.","Completa una <b>riga</b>, una <b>colonna</b> o un <b>quadrato 3×3</b> per liberarlo.","Liberare più aree insieme dà una combo; liberare in mosse consecutive crea una serie (moltiplicatore).","Il primo cuore arriva a 100 punti, e ogni nuovo ne richiede 50 in più (100, 250, 450, 700…). Ogni <b>Annulla</b> o <b>Aiuto</b> costa 1 cuore.","La partita finisce quando nessun pezzo entra."]},
-ja:{restart:"リスタート",howto:"遊び方",best:"ベスト",next:"次は",hearts:"ハート",undo:"元に戻す",hint:"ヒント",overT:"ゲームオーバー",overS:"置けるピースがありません",again:"もう一度",overUndo:"1手戻す",rT:"リスタートしますか？",rS:"現在のゲームは失われます。",cancel:"キャンセル",ok:"OK",combo:"コンボ",streak:"連続",great:"すごい！",noHearts:"ハートがありません",noFit:"置けるピースがありません",
+ja:{rank:"ランキング",restart:"リスタート",howto:"遊び方",best:"ベスト",next:"次は",hearts:"ハート",undo:"元に戻す",hint:"ヒント",overT:"ゲームオーバー",overS:"置けるピースがありません",again:"もう一度",overUndo:"1手戻す",rT:"リスタートしますか？",rS:"現在のゲームは失われます。",cancel:"キャンセル",ok:"OK",combo:"コンボ",streak:"連続",great:"すごい！",noHearts:"ハートがありません",noFit:"置けるピースがありません",
 help:["ピースを9×9の盤面にドラッグします。","<b>横一列</b>、<b>縦一列</b>、または<b>3×3のマス</b>を埋めると消えます。","一度に複数消すとコンボ、連続して消すと連続ボーナス（倍率）になります。","最初のハートは100点で、その後は毎回50点ずつ多く必要です（100、250、450、700…）。<b>元に戻す</b>と<b>ヒント</b>はハートを1つ使います。","置けるピースがなくなるとゲーム終了です。"]},
-ko:{restart:"다시 시작",howto:"게임 방법",best:"최고 기록",next:"다음:",hearts:"하트",undo:"되돌리기",hint:"힌트",overT:"게임 종료",overS:"놓을 수 있는 블록이 없습니다",again:"다시 하기",overUndo:"한 수 되돌리기",rT:"다시 시작할까요?",rS:"현재 게임이 사라집니다.",cancel:"취소",ok:"확인",combo:"콤보",streak:"연속",great:"좋아요!",noHearts:"하트가 없습니다",noFit:"놓을 수 있는 블록이 없습니다",
+ko:{rank:"순위",restart:"다시 시작",howto:"게임 방법",best:"최고 기록",next:"다음:",hearts:"하트",undo:"되돌리기",hint:"힌트",overT:"게임 종료",overS:"놓을 수 있는 블록이 없습니다",again:"다시 하기",overUndo:"한 수 되돌리기",rT:"다시 시작할까요?",rS:"현재 게임이 사라집니다.",cancel:"취소",ok:"확인",combo:"콤보",streak:"연속",great:"좋아요!",noHearts:"하트가 없습니다",noFit:"놓을 수 있는 블록이 없습니다",
 help:["블록을 9×9 보드로 끌어다 놓으세요.","<b>가로줄</b>, <b>세로줄</b> 또는 <b>3×3 칸</b>을 채우면 지워집니다.","한 번에 여러 곳을 지우면 콤보, 연속으로 지우면 연속 보너스(배수)가 됩니다.","첫 하트는 100점에 얻고, 이후 하트마다 50점씩 더 필요합니다(100, 250, 450, 700…). <b>되돌리기</b>나 <b>힌트</b>는 하트 1개를 씁니다.","놓을 수 있는 블록이 없으면 게임이 끝납니다."]},
-zh:{restart:"重新开始",howto:"玩法",best:"最高分",next:"下一个：",hearts:"爱心",undo:"撤销",hint:"提示",overT:"游戏结束",overS:"没有方块能放下了",again:"再玩一次",overUndo:"撤销一步",rT:"重新开始？",rS:"当前对局将会丢失。",cancel:"取消",ok:"知道了",combo:"连消",streak:"连击",great:"太棒了！",noHearts:"没有爱心了",noFit:"没有方块能放下",
+zh:{rank:"排行榜",restart:"重新开始",howto:"玩法",best:"最高分",next:"下一个：",hearts:"爱心",undo:"撤销",hint:"提示",overT:"游戏结束",overS:"没有方块能放下了",again:"再玩一次",overUndo:"撤销一步",rT:"重新开始？",rS:"当前对局将会丢失。",cancel:"取消",ok:"知道了",combo:"连消",streak:"连击",great:"太棒了！",noHearts:"没有爱心了",noFit:"没有方块能放下",
 help:["把方块拖到 9×9 棋盘上。","填满一<b>行</b>、一<b>列</b>或一个<b>3×3 宫格</b>即可消除。","一次消除多个区域获得连消；连续几步都消除获得连击（倍数）。","100 分获得第一颗爱心，之后每颗多需要 50 分（100、250、450、700…）。每次<b>撤销</b>或<b>提示</b>消耗 1 颗爱心。","没有方块能放下时游戏结束。"]}
 };
 const LANG=(()=>{const ls=(navigator.languages||[navigator.language||'en']);for(const l of ls){const k=(l||'').slice(0,2).toLowerCase();if(I18N[k])return k;}return 'en';})();
@@ -190,6 +191,14 @@ function applyI18n(){document.documentElement.lang=LANG;
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
   document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th).map(x=>'<p>'+x+'</p>').join(''));}
 
+
+const GC_ID='blok9_best';
+const GC=(()=>{const C=window.Capacitor;const P=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.GameCenter;
+  let ok=false;
+  return {native:!!P,
+    async init(){if(!P)return;try{const r=await P.signIn();ok=!!(r&&r.authenticated);}catch(e){ok=false;}$('rankBtn').style.display='';},
+    submit(v){if(!P||!ok||!v)return;P.submitScore({leaderboardID:GC_ID,score:Math.floor(v)}).catch(()=>{});},
+    async show(){if(!P)return;try{if(!ok){const r=await P.signIn();ok=!!(r&&r.authenticated);}await P.showLeaderboard({leaderboardID:GC_ID});}catch(e){toast(t('rank')+' ✕');}}};})();
 const N=9,START_KEYS=0;
 const keyAt=n=>100*n+25*n*(n-1);
 const earned=sc=>{let n=0;while(keyAt(n+1)<=sc)n++;return n;};
@@ -385,18 +394,19 @@ if(window.visualViewport)visualViewport.addEventListener('resize',layout);
 window.addEventListener('orientationchange',()=>setTimeout(layout,250));
 
 // ---------- overlays ----------
-function showOver(){$('finalScore').textContent=score;$('finalBest').textContent=t('best')+': '+best;$('overOv').classList.add('on');}
+function showOver(){GC.submit(best);$('finalScore').textContent=score;$('finalBest').textContent=t('best')+': '+best;$('overOv').classList.add('on');}
 const tog=(id,on)=>$(id).classList.toggle('on',on);
 $('againBtn').onclick=()=>{tog('overOv',false);newGame();};
 $('restartBtn').onclick=()=>tog('confirmOv',true);
 $('yesRestart').onclick=()=>{tog('confirmOv',false);newGame();};
 $('noRestart').onclick=()=>tog('confirmOv',false);
 $('helpBtn').onclick=()=>tog('helpOv',true);
+$('rankBtn').onclick=()=>GC.show();
 $('closeHelp').onclick=()=>tog('helpOv',false);
 $('undoBtn').onclick=undo;$('overUndo').onclick=undo;$('hintBtn').onclick=showHint;
 
 // ---------- boot ----------
-applyI18n();
+applyI18n();GC.init();
 best=store.get('blocos_best')||0;
 const st=store.get('blocos_state');
 if(st&&st.board&&(!st.over||(st.hist&&st.hist.length))){({board,pieces,score,keys,streak}=st);hist=st.hist||[];over=false;renderAll();
@@ -404,7 +414,7 @@ if(st&&st.board&&(!st.over||(st.hist&&st.hist.length))){({board,pieces,score,key
 else newGame();
 layout();
 })();
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
+if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
 </script>
 </body>
 </html>

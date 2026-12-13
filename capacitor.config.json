@@ -1,0 +1,6 @@
+{
+  "appId": "com.itowers.blok9",
+  "appName": "Blok9",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#ffffff" }
+}
