@@ -387,7 +387,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#fitBtn')){duoWide=!d
 function layout(){
   const app=$('app'),vv=window.visualViewport,W=vv?vv.width:innerWidth,H=vv?vv.height:innerHeight;
   const land=W>H*1.1;app.classList.toggle('land',land);
-  const ins=insets(),duo=!land&&ins.r-ins.l>=20;app.classList.toggle('duo',duo);app.classList.toggle('ctr',duo&&!duoWide);updFit();
+  const duo=!land;app.classList.toggle('duo',duo);app.classList.toggle('ctr',duo&&!duoWide);updFit();
   const cs=getComputedStyle(app),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight),pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom);
 
   const iw=Math.min(W,land?1e9:520)-pl-pr,ih=H-pt-pb;let bs;
